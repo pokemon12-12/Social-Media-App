@@ -14,19 +14,19 @@ const CreatePost = () => {
   const handleOnSubmit = (event) => {
     event.preventDefault();
 
-    const UserId = UserIdElement.current.value;
-    const postTitle = postTitleElement.current.value;
-    const body = bodyElement.current.value;
+    const id = UserIdElement.current.value;
+    const title = postTitleElement.current.value;
+    const description = bodyElement.current.value;
     const tags = tagsElement.current.value.split(" ");
-    const reactions = reactionElement.current.value;
+    const ratings = reactionElement.current.value;
 
-    AddPost(UserId, postTitle, body, tags, reactions);
+    AddPost(id, title, description, tags, ratings);
 
-    UserIdElement.current.value = " ";
-    postTitleElement.current.value = " ";
-    bodyElement.current.value = " ";
-    tagsElement.current.value = " ";
-    reactionElement.current.value = " ";
+    UserIdElement.current.value = "";
+    postTitleElement.current.value = "";
+    bodyElement.current.value = "";
+    tagsElement.current.value = "";
+    reactionElement.current.value = "";
   };
 
   return (

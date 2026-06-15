@@ -5,11 +5,13 @@ const Post = ({ post }) => {
   const { DeletePost } = useContext(PostListContext);
 
   return (
-    <div className="card post_card" style={{ width: "18rem" }}>
-      <img src="..." className="card-img-top" alt="..." />
+    <div className="card post_card">
+      <img className="card-img-top" src={post.thumbnail} alt={post.title}></img>
       <div className="card-body">
         <h5 className="card-title">
           {post.id}
+          <hr></hr>
+          {post.title}
           <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -24,14 +26,14 @@ const Post = ({ post }) => {
             </svg>
           </span>
         </h5>
-        <p className="card-text">{post.body}</p>
-        {post.tags.map((tag) => (
+        <p className="card-text">{post.description}</p>
+        {post.tags?.map((tag) => (
           <span className="badge text-bg-primary taglist" key={tag}>
             {tag}
           </span>
         ))}
-        <div class="alert alert-success alert_message" role="alert">
-          This post has been reacted by {post.reaction} people
+        <div className="alert alert-success alert_message" role="alert">
+          This post has been rated by {post.rating} people
         </div>
       </div>
     </div>

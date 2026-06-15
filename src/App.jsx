@@ -7,6 +7,7 @@ import CreatePost from "./Components/CreatePost";
 import Postlist from "./Components/PostList";
 import { useState } from "react";
 import PostListProvider from "./Store/Post-List-Store";
+import WelcomeMessage from "./Components/WelcomeMessage";
 function App() {
   const [selectedTab, setselectedTab] = useState("Home");
 
@@ -20,7 +21,6 @@ function App() {
           ></Sidebar>
           <div className="content">
             <Header></Header>
-
             {selectedTab === "Home" ? (
               <Postlist></Postlist>
             ) : (

@@ -1,18 +1,28 @@
 .workspace {
   display: flex;
 }
-
+.post-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
 .content {
   width: 100%;
 }
-
+.welcomeMessg {
+  margin-top: 150px;
+}
 .sidebar {
   min-height: 800px;
 }
 .post_card {
-  margin: 20px 50px;
+  width: fit-content;
+  height: max-content;
+  padding: 2px;
+  gap: 10px;
   border-radius: 11px;
-  background-color: beige;
+  background-color: rgba(235, 220, 245, 0.725);
 }
 .taglist {
   margin: 0px 3px;
@@ -28,4 +38,8 @@
 .description {
   width: 100%;
   height: 100px;
+}
+.post_card img {
+  height: 200px;
+  object-fit: cover;
 }

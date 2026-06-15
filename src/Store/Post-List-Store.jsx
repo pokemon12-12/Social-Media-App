@@ -4,6 +4,7 @@ import { createContext } from "react";
 export const PostListContext = createContext({
   //this is the consumer of the data
   PostList: [],
+  addInitialPosts: () => {},
   AddPost: () => {},
   DeletePost: () => {},
 });
@@ -11,35 +12,46 @@ export const PostListContext = createContext({
 // just render the actions aand gets passed to the reeducer context
 
 const PostListReducer = (CurrPostList, action) => {
-  let newPostList = CurrPostList;
   if (action.type === "DELETE_POST") {
-    newPostList = CurrPostList.filter(
-      (post) => post.id !== action.payload.postid,
-    ); // filter connditon keeps the true elemt and delete the not true
-  } else if (action.type === "ADD_POST") {
-    newPostList = [action.payload, ...CurrPostList];
+    return CurrPostList.filter((post) => post.id !== action.payload.postid);
   }
-  return newPostList;
+
+  if (action.type === "ADD_POST") {
+    return [action.payload, ...CurrPostList];
+  }
+
+  if (action.type === "ADD_INITIAL_POSTS") {
+    return action.payload.posts;
+  }
+
+  return CurrPostList;
 };
 
 //This is the provider of the data
 
 const PostListProvider = ({ children }) => {
-  const [PostList, dispatchPost] = useReducer(
-    PostListReducer,
-    DEFAULT_POST_LIST,
-  );
+  const [PostList, dispatchPost] = useReducer(PostListReducer, []);
 
-  const AddPost = (UserId, postTitle, body, tags, reactions) => {
+  //Methods to perform actions
+
+  const AddPost = (id, title, description, tags, ratings) => {
     dispatchPost({
       type: "ADD_POST",
       payload: {
-        id: UserId,
-        title: postTitle,
-        body: body,
-        reaction: reactions,
-        userId: Date.now(),
-        tags: tags,
+        id,
+        title,
+        description,
+        ratings,
+        tags,
+      },
+    });
+  };
+
+  const addInitialPosts = (posts) => {
+    dispatchPost({
+      type: "ADD_INITIAL_POSTS",
+      payload: {
+        posts,
       },
     });
   };
@@ -54,30 +66,16 @@ const PostListProvider = ({ children }) => {
   };
   return (
     <PostListContext.Provider
-      value={{ PostList: PostList, AddPost: AddPost, DeletePost: DeletePost }}
+      value={{
+        PostList: PostList,
+        AddPost: AddPost,
+        DeletePost: DeletePost,
+        addInitialPosts,
+      }}
     >
       {children}
     </PostListContext.Provider>
   );
 };
-
-const DEFAULT_POST_LIST = [
-  {
-    id: "1",
-    title: "Go To Mumbai",
-    body: "Hi! i am going to mumbai, Hope i will have amazing experience",
-    reaction: "2",
-    userid: "user-9",
-    tags: ["Vacatin", "mumbai", "trip"],
-  },
-  {
-    id: "2",
-    title: "Pass ho gay hai",
-    body: "4 saal masti ke baad ham pass ho gay. seems unbelivable",
-    reaction: "15",
-    userid: "user-20",
-    tags: ["Excitment", "Energy", "opportunities"],
-  },
-];
 
 export default PostListProvider;
