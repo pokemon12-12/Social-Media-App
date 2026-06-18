@@ -32,7 +32,7 @@ const PostListReducer = (CurrPostList, action) => {
 const PostListProvider = ({ children }) => {
   const [PostList, dispatchPost] = useReducer(PostListReducer, []);
 
-  //Methods to perform actions
+  //Methods to perform actions.    
 
   const AddPost = (id, title, description, tags, ratings) => {
     dispatchPost({
